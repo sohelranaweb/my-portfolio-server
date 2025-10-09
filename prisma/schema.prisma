@@ -14,32 +14,32 @@ datasource db {
 }
 
 model User {
-  id Int @id @default(autoincrement())
-  name String
-  email String @unique
-  password String?
-  role Role @default(USER)
-  phone String
-  picture String?
-  status Status @default(ACTIVE)
-  isVerified Boolean @default(false)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  posts Post[]
+  id         Int      @id @default(autoincrement())
+  name       String
+  email      String   @unique
+  password   String?
+  role       Role     @default(USER)
+  phone      String
+  picture    String?
+  status     Status   @default(ACTIVE)
+  isVerified Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  posts      Post[]
 }
 
 model Post {
-  id Int @id @default(autoincrement())
-  title String
-  content String
-  thumbnail String?
-  isFeatured Boolean @default(false)
-  tags String[]
-  views Int @default(0)
-  authorId Int 
-  author User @relation(fields: [authorId], references: [id])
-   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id         Int      @id @default(autoincrement())
+  title      String
+  content    String
+  thumbnail  String?
+  isFeatured Boolean  @default(false)
+  tags       String[]
+  views      Int      @default(0)
+  authorId   Int
+  author     User     @relation(fields: [authorId], references: [id])
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
 
 enum Role {
@@ -47,8 +47,20 @@ enum Role {
   ADMIN
   USER
 }
+
 enum Status {
   ACTIVE
   INACTIVE
   BLOCK
+}
+
+model AboutMe {
+  id          Int      @id @default(autoincrement())
+  profile     Json     @default("{}") // Stores { name, title, avatar, bio }
+  journey     Json     @default("{}") // Stores { title, description }
+  contactInfo Json     @default("{}") // Stores contact information
+  skills      Json     @default("{}") // Stores skills categorized by type
+  services    Json     @default("[]") // Array of services with icon, title, desc
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
