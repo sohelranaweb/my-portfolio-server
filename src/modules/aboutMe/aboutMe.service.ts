@@ -41,6 +41,29 @@ const getAboutMe = async (): Promise<AboutMe | null> => {
   return aboutMeData;
 };
 
+const updateAboutMe = async (
+  payload: Prisma.AboutMeUpdateInput
+): Promise<AboutMe> => {
+  const existing = await prisma.aboutMe.findFirst();
+  if (!existing) {
+    throw new Error("AboutMe record not found. Create one first.");
+  }
+
+  const updatedAboutMe = await prisma.aboutMe.update({
+    where: { id: existing.id },
+    data: {
+      profile: payload.profile ?? existing.profile ?? Prisma.JsonNull,
+      journey: payload.journey ?? existing.journey ?? Prisma.JsonNull,
+      contactInfo:
+        payload.contactInfo ?? existing.contactInfo ?? Prisma.JsonNull,
+      skills: payload.skills ?? existing.skills ?? Prisma.JsonNull,
+      services: payload.services ?? existing.services ?? Prisma.JsonNull,
+    },
+  });
+
+  return updatedAboutMe;
+};
+
 const deleteAboutMe = async () => {
   // Assuming only one record exists
   const aboutMe = await prisma.aboutMe.findFirst();
@@ -56,5 +79,6 @@ const deleteAboutMe = async () => {
 export const AboutMeService = {
   createAboutMe,
   getAboutMe,
+  updateAboutMe,
   deleteAboutMe,
 };

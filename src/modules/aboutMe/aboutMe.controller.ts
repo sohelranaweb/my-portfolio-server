@@ -19,10 +19,17 @@ const getAboutMe = async (req: Request, res: Response) => {
     res.status(500).send(error);
   }
 };
-
+const updateAboutMe = async (req: Request, res: Response) => {
+  try {
+    const result = await AboutMeService.updateAboutMe(req.body);
+    res.status(200).json(result);
+  } catch (error) {
+    res.status(500).send(error);
+  }
+};
 const deleteAboutMe = async (req: Request, res: Response) => {
   try {
-    const result = await AboutMeService.deleteAboutMe(); // Pass id as number
+    const result = await AboutMeService.deleteAboutMe();
     res.status(200).json({ message: "Post Deleted" });
   } catch (error) {
     res.status(500).send(error);
@@ -32,5 +39,6 @@ const deleteAboutMe = async (req: Request, res: Response) => {
 export const AboutMeController = {
   createAboutMe,
   getAboutMe,
+  updateAboutMe,
   deleteAboutMe,
 };

@@ -64,3 +64,15 @@ model AboutMe {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  thumbnail   String
+  techStack   String[] // Technologies used
+  urls        Json // Example: [{ name: "Frontend", url: "..." }, { name: "Backend", url: "..." }]
+  featured    String[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
